@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Owner Notified Page - Lost Item Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Well Done!</h1>
+        <p class="subtitle">You are helping reunite someone with their valued belongings.</p>
+        
+        <div class="success-box">
+            <p><strong>{{ item.owner_name }}</strong> has now been notified that their <strong>{{ item.item_name }}</strong> was found.</p>
+        </div>
+        
+        <div class="info-box">
+            <h3>What will happen now:</h3>
+            <ol>
+                <li>The owner will receive a notification with your location info.</li>
+                <li>They can view all the details in their item history.</li>
+                <li>Please keep the item safe until they can retrieve it.</li>
+            </ol>
+        </div>
+        
+        <p style="text-align: center; font-size: 1.1em; margin-top: 30px;">
+            Thanks for being someone's hero, <strong>{{ finder_name }}</strong>!
+        </p>
+        
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>
