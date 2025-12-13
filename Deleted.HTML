@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Item Deleted Page - Lost Item Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Item Deleted</h1>
+        
+        <div class="success-box">
+            <p>Result: <strong>{{ item_name }}</strong> has been permanently deleted.</p>
+        </div>
+        
+        <p style="text-align: center;">The QR code for this item will no longer be functioning.</p>
+        
+        <div class="buttons">
+            <a href="/my-items" class="btn">View My Items</a>
+            <a href="/" class="btn btn-secondary">Go Home</a>
+        </div>
+    </div>
+</body>
+</html>
