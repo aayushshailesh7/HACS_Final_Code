@@ -1,0 +1,59 @@
+{
+  "f4012c53": {
+    "item_name": "Backpack",
+    "owner_name": "Aayush",
+    "owner_email": "aayushshailesh5@gmail.com",
+    "registered": "2025-12-01 02:07",
+    "scan_history": []
+  },
+  "73d94fa0": {
+    "item_name": "Backpack",
+    "owner_name": "Aayush",
+    "owner_email": "aayushshailesh5@gmail.com",
+    "registered": "2025-12-01 02:08",
+    "scan_history": [
+      {
+        "time": "2025-12-01 02:08",
+        "location": "Verma",
+        "message": "Desk"
+      },
+      {
+        "time": "2025-12-01 02:57",
+        "location": "Verma",
+        "message": "Desk"
+      },
+      {
+        "time": "2025-12-01 03:15",
+        "location": "Verma",
+        "message": "Desk"
+      }
+    ]
+  },
+  "8dc1e2f2": {
+    "item_name": "Macbook",
+    "owner_name": "Reece",
+    "owner_email": "reecekorey8@gmail.com",
+    "description": "Black Apple Macbook Pro M3",
+    "status": "safe",
+    "registered": "2025-12-05 13:51",
+    "scan_history": []
+  },
+  "852db414": {
+    "item_name": "Bazinga",
+    "owner_name": "Titus Mukai",
+    "owner_email": "titusmukai@gmail.com",
+    "description": "Bazinga",
+    "status": "safe",
+    "registered": "2025-12-09 22:37",
+    "scan_history": []
+  },
+  "c72884f2": {
+    "item_name": "Water Bottle",
+    "owner_name": "Titus Mukai",
+    "owner_email": "titus@gmail.com",
+    "description": "Verma's room",
+    "status": "safe",
+    "registered": "2025-12-09 17:05",
+    "scan_history": []
+  }
+}
