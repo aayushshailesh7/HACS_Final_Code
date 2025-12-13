@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Items Page - Lost Item Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>My Items: </h1>
+        <p class="subtitle">{{ email }}</p>
+        
+        {% if items %}
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="number">{{ stats.total }}</span>
+                <span class="label">Total</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">{{ stats.safe }}</span>
+                <span class="label">Safe</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">{{ stats.lost }}</span>
+                <span class="label">Lost</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">{{ stats.found }}</span>
+                <span class="label">Found</span>
+            </div>
+        </div>
+        
+        <div class="items-list">
+            {% for item in items %}
+            <div class="item-card">
+                <h3>
+                    {{ item.item_name }}
+                    {% if item.status == "safe" %}
+                    <span class="status-badge status-safe">Safe</span>
+                    {% elif item.status == "lost" %}
+                    <span class="status-badge status-lost">Lost</span>
+                    {% elif item.status == "found" %}
+                    <span class="status-badge status-found">Found</span>
+                    {% endif %}
+                </h3>
+                <p><strong>Registered:</strong> {{ item.registered }}</p>
+                <p><strong>Times Scanned:</strong> {{ item.scan_history|length }}</p>
+                
+                {% if item.scan_history %}
+                <div class="alert-box">
+                    <strong>Last found:</strong> {{ item.scan_history[-1].location }} 
+                    ({{ item.scan_history[-1].time }})
+                </div>
+                {% endif %}
+                
+                <div class="item-actions">
+                    <a href="/view/{{ item.id }}" class="btn btn-small">View Details</a>
+                    <a href="/status/{{ item.id }}/lost" class="btn btn-small btn-danger">Mark Lost</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="info-box">
+            <p>There are no items found for this email.</p>
+            <p>Make sure that you are using the same email you registered with.</p>
+        </div>
+        {% endif %}
+        
+        <div class="buttons">
+            <a href="/register" class="btn">Register New Item</a>
+            <a href="/my-items" class="btn btn-secondary">Try a Different Email</a>
+        </div>
+        
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>
