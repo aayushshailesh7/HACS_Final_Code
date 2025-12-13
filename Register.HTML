@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Item Page - Lost Item Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Register New Item</h1>
+        <p class="subtitle">Create a QR code tag for your item:<em><br>(Questions with the "*" symbol is required)</em></p>
+        
+        <form method="POST" action="/register">
+            <label for="item_name">Item Name *</label>
+            <input type="text" id="item_name" name="item_name" placeholder="e.g., Hydroflask, Computer Charger" required>
+            
+            <label for="description">Description (optional)</label>
+            <textarea id="description" name="description" placeholder="e.g., Blue, Last seen in the Media Centre"></textarea>
+            
+            <label for="owner_name">Your Name *</label>
+            <input type="text" id="owner_name" name="owner_name" placeholder="e.g., Titus Mukai" required>
+            
+            <label for="owner_email">Your Email *</label>
+            <input type="email" id="owner_email" name="owner_email" placeholder="e.g., titus@school.net" required>
+            
+            <div class="buttons">
+                <button type="submit" class="btn">Generate QR Code</button>
+            </div>
+        </form>
+        
+        <a href="/" class="back-link">Back to Home</a>
+    </div>
+</body>
+</html>
