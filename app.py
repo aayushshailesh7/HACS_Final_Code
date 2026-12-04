@@ -554,8 +554,6 @@ def dashboard():
         stats[status] = sum(1 for i in items if i["status"] == status)
     reunited = sum(1 for i in items if i["scan_history"])
     stats["reunite_rate"] = round(100 * reunited / stats["total"]) if stats["total"] else 0
-    # Items seeded to demo the site are flagged, so the page can say so.
-    stats["demo"] = sum(1 for i in items if i.get("demo"))
     return render_template("dashboard.html", stats=stats)
 
 

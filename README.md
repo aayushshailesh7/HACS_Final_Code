@@ -108,7 +108,7 @@ access to those items.
 ## Demo data
 
 The live site's Stats page includes a few thousand generated demo items so it
-looks lived in, and the page says so. To do the same:
+looks lived in. To do the same:
 
 ```bash
 python scripts/seed_demo.py items.json items-with-demo.json

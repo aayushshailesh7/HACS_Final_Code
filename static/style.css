@@ -1202,8 +1202,3 @@ h1 em, h2 em, .hx-h2 em, .hx-tunnel-title em, .hx-big em {
     .site-header .wordmark { display: none; }
 }
 
-.demo-note {
-    display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px;
-    font: 500 12px/1.4 var(--font-mono); color: var(--text-muted);
-    background: rgba(125, 107, 255, .08); border: 1px solid rgba(125, 107, 255, .18);
-}

@@ -189,18 +189,3 @@ def test_open_redirect_is_blocked():
         assert tracker.safe_next_url("//evil.example") == "/my-items"
         assert tracker.safe_next_url("/view/abc") == "/view/abc"
 
-
-def test_dashboard_labels_demo_data(client):
-    register(client)
-    assert b"demo items" not in client.get("/dashboard").data
-    with open(tracker.app.config["DATA_FILE"]) as f:
-        data = json.load(f)
-    data["items"]["demo0001"] = {
-        "item_name": "Umbrella", "owner_name": "Demo", "owner_email": "d@demo.tagback.invalid",
-        "description": "", "status": "safe", "registered": "2026-01-01 10:00",
-        "scan_history": [], "demo": True,
-    }
-    with open(tracker.app.config["DATA_FILE"], "w") as f:
-        json.dump(data, f)
-    page = client.get("/dashboard").data
-    assert b"Includes 1 demo items" in page
