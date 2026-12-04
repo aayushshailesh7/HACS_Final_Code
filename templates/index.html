@@ -1,50 +1,257 @@
 {% extends "base.html" %}
 {% from "_icons.html" import icon %}
 {% block title %}Home{% endblock %}
+{% block main_class %}full{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block footer %}{% endblock %}
 {% block content %}
-<section class="hero">
-    <span class="eyebrow">QR tags for everyday things</span>
-    <h1>Lost something? <span class="accent">Let it find its way back.</span></h1>
-    <p class="lead">Put a QR tag on your bag, bottle or laptop. If someone finds it, they scan the tag and you get the news right away.</p>
-    <div class="buttons">
-        <a href="{{ url_for('register') }}" class="btn btn-large">{{ icon("plus") }} Register an item</a>
-        {% if logged_in_email %}
-        <a href="{{ url_for('my_items') }}" class="btn btn-large btn-secondary">View my items</a>
-        {% else %}
-        <a href="{{ url_for('login') }}" class="btn btn-large btn-secondary">Log in</a>
-        {% endif %}
+
+{# 1. Liquid cursor reveal #}
+<section class="hx-hero" data-liquid-area data-fly="Lost something?">
+    <div class="hx-hero-inner">
+        <span class="eyebrow eyebrow-light" data-reveal>QR tags for everyday things</span>
+        <svg class="liquid" viewBox="0 0 1200 420" data-liquid role="img" aria-labelledby="liquid-title">
+            <title id="liquid-title">Lost something? Found it.</title>
+            <defs>
+                <filter id="goo" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/>
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/>
+                </filter>
+                <mask id="liquid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="420">
+                    <g filter="url(#goo)" data-liquid-blobs></g>
+                </mask>
+            </defs>
+            <g class="liquid-base">
+                <text x="600" y="170">LOST</text>
+                <text x="600" y="345">SOMETHING?</text>
+            </g>
+            <g mask="url(#liquid-mask)">
+                <rect width="1200" height="420" class="liquid-fill"/>
+                <g class="liquid-reveal">
+                    <text x="600" y="170">FOUND</text>
+                    <text x="600" y="345">IT.</text>
+                </g>
+            </g>
+        </svg>
+        <p class="hx-lead" data-reveal style="--d: .15s">Stick a QR tag on your bag, bottle or laptop. If someone finds it, they scan the tag and you find out where it is.</p>
+        <div class="buttons hx-buttons" data-reveal style="--d: .25s">
+            <a href="{{ url_for('register') }}" class="btn btn-large btn-light">{{ icon("plus") }} Register an item</a>
+            {% if logged_in_email %}
+            <a href="{{ url_for('my_items') }}" class="btn btn-large btn-outline-light">View my items</a>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-large btn-outline-light">Log in</a>
+            {% endif %}
+        </div>
+        <p class="hx-hint">Move your cursor over the words</p>
     </div>
 </section>
 
-<h2 class="section-title">How it works</h2>
-<div class="steps">
-    <div class="step">
-        <div class="step-number">1</div>
-        <h3>Register</h3>
-        <p>Add your item and create a free account.</p>
-    </div>
-    <div class="step">
-        <div class="step-number">2</div>
-        <h3>Tag it</h3>
-        <p>Print the QR tag and stick it on your item.</p>
-    </div>
-    <div class="step">
-        <div class="step-number">3</div>
-        <h3>Mark it lost</h3>
-        <p>Lost it? Update its status in one tap.</p>
-    </div>
-    <div class="step">
-        <div class="step-number">4</div>
-        <h3>Get it back</h3>
-        <p>A finder scans the tag and tells you where it is.</p>
-    </div>
-</div>
+{# 8. Clip-path line reveals #}
+<section class="hx-statement" data-fly="The idea">
+    <p class="hx-big">
+        <span class="line" data-reveal>Keys, bottles and laptops</span>
+        <span class="line" data-reveal style="--d: .08s">go missing every day.</span>
+        <span class="line muted-line" data-reveal style="--d: .16s">Most get picked up by someone</span>
+        <span class="line muted-line" data-reveal style="--d: .24s">who has no idea whose they are.</span>
+    </p>
+</section>
 
-<div class="card feature-strip">
-    <div class="icon-circle">{{ icon("shield", 20) }}</div>
-    <div>
-        <h3>Your details stay private</h3>
-        <p class="muted">Finders only see the item and your first name. Your email address is never shown to them.</p>
+{# 6. 3D product flip #}
+<section class="hx-tag" data-tag-scroll>
+    <div class="hx-sticky" data-fly="Meet the tag">
+        <div class="hx-tag-grid">
+            <div class="hx-tag-copy">
+                <span class="eyebrow">Meet the tag</span>
+                <h2 class="hx-h2">One tag.<br>Two sides.</h2>
+                <ol class="hx-tag-steps">
+                    <li data-tag-step><strong>Front:</strong> a QR code anyone's phone camera can read. No app needed.</li>
+                    <li data-tag-step><strong>Back:</strong> tells the finder what scanning does, so they trust it.</li>
+                    <li data-tag-step><strong>Private:</strong> finders only ever see the item and your first name.</li>
+                </ol>
+            </div>
+            <div class="tag-stage" data-tag-stage title="Drag to spin">
+                {% with qr_src = url_for('demo_qr'), tag_name = "Backpack" %}{% include "_tag3d.html" %}{% endwith %}
+                <p class="tag-stage-hint">Scroll or drag to spin</p>
+            </div>
+        </div>
     </div>
-</div>
+</section>
+
+{# 4. Particle disintegration #}
+<section class="hx-section" data-fly="One scan later">
+    <div class="hx-inner hx-split">
+        <div>
+            <span class="eyebrow">One scan later</span>
+            <h2 class="hx-h2" data-reveal>From lost to found,<br>in one scan.</h2>
+            <p class="hx-p" data-reveal style="--d: .1s">When someone scans the tag and says where they found it, your item's status changes and you see exactly where to go.</p>
+        </div>
+        <div class="scan-demo" data-scan-demo>
+            <div class="scan-row">
+                <div class="item-icon">B</div>
+                <div class="item-main">
+                    <div class="item-title">
+                        <strong>Backpack</strong>
+                        <span class="scan-badges">
+                            <span class="status-badge status-lost" data-scan-lost>Lost</span>
+                            <span class="status-badge status-found" data-scan-found>Found</span>
+                        </span>
+                    </div>
+                    <div class="item-meta scan-before">Marked lost 2 hours ago</div>
+                    <div class="item-meta scan-after">{{ icon("pin", 13) }} Library, 2nd floor &middot; just now</div>
+                </div>
+            </div>
+            <div class="scan-message">"Left it at the front desk for you." <span>— Alex</span></div>
+            <button type="button" class="btn btn-small btn-ghost scan-replay" data-scan-replay>Replay</button>
+        </div>
+    </div>
+</section>
+
+{# 5. Genie scroll #}
+<section class="hx-genie" data-genie>
+    <div class="hx-sticky" data-fly="Mark it lost">
+        <div class="hx-inner hx-genie-layout">
+            <div class="hx-genie-copy">
+                <span class="eyebrow">Lost it?</span>
+                <h2 class="hx-h2">Mark it lost.<br>The tag takes it from there.</h2>
+                <p class="hx-p genie-done" data-genie-done>Your tag is now on watch. The next person to scan it can tell you where your item is.</p>
+            </div>
+            <div class="genie-holder">
+                <div class="genie-card" data-genie-source>
+                    <div class="genie-card-top">
+                        <div class="item-icon">H</div>
+                        <div>
+                            <strong>Hydro Flask</strong>
+                            <div class="item-meta">Blue, sticker on the lid</div>
+                        </div>
+                        <span class="status-badge status-lost">Lost</span>
+                    </div>
+                    <dl class="details">
+                        <dt>Last seen</dt><dd>Gym, after practice</dd>
+                        <dt>Registered</dt><dd>Sep 3</dd>
+                        <dt>Times found</dt><dd>0</dd>
+                    </dl>
+                </div>
+                <div class="genie-target" data-genie-target>{{ icon("qr", 30) }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 8. Clip-path panel that opens up as it scrolls in #}
+<section class="hx-panel-wrap" data-fly="Built for finders">
+    <div class="clip-panel" data-clip-panel>
+        <div class="clip-panel-media">
+            <div class="hx-inner hx-split">
+                <div class="panel-copy">
+                    <span class="eyebrow eyebrow-light">Built for the person who finds it</span>
+                    <h2 class="hx-h2">Three fields.<br>Ten seconds.<br>No app.</h2>
+                    <p class="hx-p">Finders land on a simple page that works on any phone. They say where it was, add a note if they like, and tap Notify.</p>
+                </div>
+                <div class="phone">
+                    <div class="phone-screen">
+                        <div class="phone-icon">{{ icon("heart", 20) }}</div>
+                        <p class="phone-title">You found an item!</p>
+                        <p class="phone-sub">Tell Sam where it is.</p>
+                        <div class="phone-field">Where did you find it?<span>Library, 2nd floor</span></div>
+                        <div class="phone-field">Message<span>At the front desk</span></div>
+                        <div class="phone-button">Notify owner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 9. Cylinder carousel #}
+<section class="hx-section hx-cylinder-section" data-fly="Tag anything">
+    <div class="hx-inner center">
+        <span class="eyebrow">Tag anything</span>
+        <h2 class="hx-h2" data-reveal>Where to stick it.</h2>
+        <p class="hx-p hx-p-center" data-reveal style="--d: .1s">Drag the drum to browse tips for the things people lose most.</p>
+    </div>
+    <div class="cylinder" data-cylinder>
+        <div class="cylinder-ring" data-cylinder-ring>
+            {% for name, tip, color in [
+                ("Backpack", "Inside the top pocket, where it stays dry.", "#5b4bdb"),
+                ("Water bottle", "Around the neck on a loop of string.", "#1f5fbf"),
+                ("Laptop", "On the lid, next to your stickers.", "#151827"),
+                ("Keys", "Fold it into a key-ring tag.", "#c2322c"),
+                ("Headphones", "Inside the case lid.", "#16794a"),
+                ("Calculator", "On the back, under the battery cover.", "#95600b"),
+                ("Jacket", "On the inside label.", "#7a3fd1"),
+                ("Charger", "Wrap it round the brick.", "#2b7a8c"),
+                ("Umbrella", "On the handle strap.", "#b03a7a"),
+                ("Lunch box", "Under the lid, away from spills.", "#5d6b2f"),
+            ] %}
+            <div class="cyl-card" style="--c: {{ color }}">
+                <div class="cyl-letter">{{ name[:1] }}</div>
+                <h3>{{ name }}</h3>
+                <p>{{ tip }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# 3. Object click momentum #}
+<section class="hx-section" data-fly="Lost and found bin">
+    <div class="hx-inner">
+        <div class="hx-split hx-split-top">
+            <div>
+                <span class="eyebrow">The lost and found bin</span>
+                <h2 class="hx-h2" data-reveal>Everything ends up here.</h2>
+            </div>
+            <p class="hx-p" data-reveal style="--d: .1s">Grab something and throw it. Click empty space to make a wave. Unless it has a tag, nobody knows whose any of this is.</p>
+        </div>
+        <div class="playground" data-momentum>
+            {% for name, size, tone in [
+                ("Keys", 104, "accent"), ("AirPods", 96, "ink"), ("Backpack", 150, "light"),
+                ("Water bottle", 132, "green"), ("Laptop", 140, "ink"), ("Charger", 108, "light"),
+                ("Hoodie", 128, "accent"), ("Calculator", 120, "amber"), ("ID card", 100, "light"),
+                ("Glasses", 98, "green"), ("Umbrella", 118, "ink"), ("Headphones", 124, "accent"),
+            ] %}
+            <div class="pg-ball pg-{{ tone }}" data-ball style="--s: {{ size }}px"><span>{{ name }}</span></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# How it works #}
+<section class="hx-section" data-fly="How it works">
+    <div class="hx-inner">
+        <span class="eyebrow">How it works</span>
+        <h2 class="hx-h2" data-reveal>Four steps. About two minutes.</h2>
+        <div class="steps hx-steps">
+            {% for title, text in [
+                ("Register", "Add your item and create a free account."),
+                ("Tag it", "Print the QR tag and stick it on your item."),
+                ("Mark it lost", "Lost it? Update its status in one tap."),
+                ("Get it back", "A finder scans the tag and tells you where it is."),
+            ] %}
+            <div class="step" data-reveal="wipe" style="--d: {{ loop.index0 * 0.08 }}s">
+                <div class="step-number">{{ loop.index }}</div>
+                <h3>{{ title }}</h3>
+                <p>{{ text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# 7. Hyperspace tunnel at the very bottom #}
+<section class="hx-tunnel" data-tunnel data-fly="Ready?">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hx-tunnel-content">
+        <h2 class="hx-tunnel-title">Never lose track again.</h2>
+        <p>Register your first item. It's free and takes two minutes.</p>
+        <a href="{{ url_for('register') }}" class="btn btn-large btn-light" data-warp>{{ icon("plus") }} Get started</a>
+        <p class="hx-tunnel-foot">Lost Item Tracker &middot; <a href="{{ url_for('dashboard') }}">Stats</a></p>
+    </div>
+</section>
+
+{# 2. 3D page flythrough button #}
+<button type="button" class="fly-button" data-fly-button>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    <span data-fly-label>Fly through</span>
+</button>
 {% endblock %}

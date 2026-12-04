@@ -9,13 +9,13 @@
     <p class="subtitle">This can't be undone. Its QR tag will stop working.</p>
 </div>
 
-<div class="card">
+<div class="card" id="delete-card">
     <dl class="details">
         <dt>Item</dt><dd>{{ item.item_name }}</dd>
         <dt>Registered</dt><dd>{{ item.registered }}</dd>
         <dt>Times found</dt><dd>{{ item.scan_history|length }}</dd>
     </dl>
-    <form method="POST" action="{{ url_for('delete_item', item_id=item_id) }}" class="form-actions">
+    <form method="POST" action="{{ url_for('delete_item', item_id=item_id) }}" class="form-actions" data-disintegrate="#delete-card">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="btn btn-danger">Delete forever</button>
         <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">Keep it</a>

@@ -455,6 +455,18 @@ def make_qr_png(item_id):
     return buffer
 
 
+@app.route("/demo-qr.png")
+def demo_qr():
+    """QR code for the home page's demo tag. It points at the home page."""
+    qr = qrcode.QRCode(box_size=10, border=2, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    qr.add_data(url_for("home", _external=True))
+    qr.make(fit=True)
+    buffer = BytesIO()
+    qr.make_image(fill_color="black", back_color="white").save(buffer, format="PNG")
+    buffer.seek(0)
+    return send_file(buffer, mimetype="image/png", max_age=86400)
+
+
 @app.route("/qr/<item_id>")
 @login_required
 def generate_qr(item_id):
