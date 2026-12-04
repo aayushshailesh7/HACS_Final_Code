@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Item Found{% endblock %}
+{% block content %}
+<h1>You Found an Item!</h1>
+<p class="subtitle">Help return this item to its owner.</p>
+
+<div class="info-box">
+    <h3>Item Details</h3>
+    <p><strong>Item: </strong> {{ item.item_name }}</p>
+    <p><strong>Owner: </strong> {{ owner_first_name }}</p>
+    {% if item.description %}
+    <p><strong>Description: </strong> {{ item.description }}</p>
+    {% endif %}
+
+    {% if item.status == "lost" %}
+    <div class="warning-box">
+        <strong>This item has been reported as LOST.</strong>
+        <br>The owner is looking for it. Please fill out the form below.
+    </div>
+    {% endif %}
+</div>
+
+<h2>Report This Find</h2>
+<form method="POST" action="{{ url_for('found_item', item_id=item_id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="finder_name">Your Name (optional)</label>
+    <input type="text" id="finder_name" name="finder_name" placeholder="e.g., Jane Doe" maxlength="80">
+
+    <label for="location">Where did you find it? *</label>
+    <input type="text" id="location" name="location" placeholder="e.g., Library 2nd Floor, Cafeteria Table 5" maxlength="200" required>
+
+    <label for="finder_contact">How can the owner reach you? (optional)</label>
+    <input type="text" id="finder_contact" name="finder_contact" placeholder="e.g., your email or phone number" maxlength="120">
+
+    <label for="message">Message for owner (optional)</label>
+    <textarea id="message" name="message" placeholder="e.g., I left it at the front desk" maxlength="1000"></textarea>
+
+    <div class="buttons">
+        <button type="submit" class="btn btn-success">Notify Owner</button>
+    </div>
+</form>
+{% endblock %}

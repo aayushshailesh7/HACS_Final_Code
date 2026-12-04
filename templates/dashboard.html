@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Stats{% endblock %}
+{% block content %}
+<h1>Tracker Stats</h1>
+<p class="subtitle">How the Lost Item Tracker is doing</p>
+
+<div class="stats-grid">
+    <div class="stat-card"><span class="number">{{ stats.total }}</span><span class="label">Items Registered</span></div>
+    <div class="stat-card"><span class="number">{{ stats.owners }}</span><span class="label">Owners</span></div>
+    <div class="stat-card"><span class="number">{{ stats.scans }}</span><span class="label">Finds Reported</span></div>
+    <div class="stat-card"><span class="number">{{ stats.lost }}</span><span class="label">Currently Lost</span></div>
+    <div class="stat-card"><span class="number">{{ stats.found }}</span><span class="label">Found</span></div>
+    <div class="stat-card"><span class="number">{{ stats.reunite_rate }}%</span><span class="label">Items Ever Scanned</span></div>
+</div>
+
+<p class="hint center">Only totals are shown here. No names, emails or locations are made public.</p>
+
+<a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+{% endblock %}

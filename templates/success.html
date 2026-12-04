@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Item Registered{% endblock %}
+{% block content %}
+<h1>Success!</h1>
+<p class="subtitle">Your item has now been registered.</p>
+
+<div class="success-box">
+    <p><strong>{{ item_name }}</strong> is now safely in the system!</p>
+</div>
+
+<div class="qr-box">
+    <h2>Your QR Code:</h2>
+    <img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code for {{ item_name }}">
+    <p><strong>Item ID:</strong> {{ item_id }}</p>
+    <div class="buttons">
+        <a href="{{ url_for('print_tag', item_id=item_id) }}" class="btn btn-small">Print Tag</a>
+        <a href="{{ url_for('generate_qr', item_id=item_id, download=1) }}" class="btn btn-small btn-secondary">Download PNG</a>
+    </div>
+</div>
+
+<div class="info-box">
+    <h3>Next Steps:</h3>
+    <ol>
+        <li>Print the tag or save the QR code above</li>
+        <li>Attach it to your item (sticker, tag, etc.)</li>
+        <li>If your item is lost, mark it as "Lost" in your items</li>
+        <li>Anyone who finds it can scan the code to notify you</li>
+    </ol>
+</div>
+
+<div class="buttons">
+    <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn">View The Item's Details</a>
+    <a href="{{ url_for('register') }}" class="btn btn-secondary">Register Another Item</a>
+</div>
+{% endblock %}

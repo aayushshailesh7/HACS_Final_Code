@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Item Deleted{% endblock %}
+{% block content %}
+<h1>Item Deleted</h1>
+
+<div class="success-box">
+    <p>Result: <strong>{{ item_name }}</strong> has been permanently deleted.</p>
+</div>
+
+<p class="center">The QR code for this item will no longer work.</p>
+
+<div class="buttons">
+    <a href="{{ url_for('my_items') }}" class="btn">View My Items</a>
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Go Home</a>
+</div>
+{% endblock %}

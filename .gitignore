@@ -1,0 +1,10 @@
+# Live data (contains people's emails and password hashes)
+items.json
+*.tmp
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.env

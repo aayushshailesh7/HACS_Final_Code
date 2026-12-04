@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Register Item{% endblock %}
+{% block content %}
+<h1>Register New Item</h1>
+<p class="subtitle">Create a QR code tag for your item:<em><br>(Questions with the "*" symbol are required)</em></p>
+
+<form method="POST" action="{{ url_for('register') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label for="item_name">Item Name *</label>
+    <input type="text" id="item_name" name="item_name" value="{{ form.item_name or '' }}" placeholder="e.g., Hydroflask, Computer Charger" maxlength="80" required autofocus>
+
+    <label for="description">Description (optional)</label>
+    <textarea id="description" name="description" placeholder="e.g., Blue with a sticker on the lid" maxlength="500">{{ form.description or '' }}</textarea>
+
+    {% if logged_in_email %}
+    <div class="info-box">
+        <p>This item will be added to <strong>{{ logged_in_email }}</strong>.</p>
+    </div>
+    {% else %}
+    <label for="owner_name">Your Name *</label>
+    <input type="text" id="owner_name" name="owner_name" value="{{ form.owner_name or '' }}" placeholder="e.g., Jordan Lee" maxlength="80" required>
+
+    <label for="owner_email">Your Email *</label>
+    <input type="email" id="owner_email" name="owner_email" value="{{ form.owner_email or '' }}" placeholder="e.g., jordan@school.net" maxlength="120" required>
+
+    <label for="password">Password *</label>
+    <input type="password" id="password" name="password" minlength="6" required>
+    <p class="hint">New here? Choose a password (6+ characters). Already registered? Enter your existing password.</p>
+    {% endif %}
+
+    <div class="buttons">
+        <button type="submit" class="btn">Generate QR Code</button>
+    </div>
+</form>
+
+<a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+{% endblock %}

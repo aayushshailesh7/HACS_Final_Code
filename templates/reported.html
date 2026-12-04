@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Owner Notified{% endblock %}
+{% block content %}
+<h1>Well Done!</h1>
+<p class="subtitle">You are helping reunite someone with their valued belongings.</p>
+
+<div class="success-box">
+    <p><strong>{{ owner_first_name }}</strong> has now been notified that their <strong>{{ item.item_name }}</strong> was found.</p>
+</div>
+
+<div class="info-box">
+    <h3>What will happen now:</h3>
+    <ol>
+        <li>The owner will receive a notification with your location info.</li>
+        <li>They can view all the details in their item history.</li>
+        <li>Please keep the item safe until they can retrieve it.</li>
+    </ol>
+</div>
+
+<p class="thanks">Thanks for being someone's hero, <strong>{{ finder_name }}</strong>!</p>
+
+<a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+{% endblock %}
