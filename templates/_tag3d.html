@@ -1,4 +1,4 @@
-{% from "_icons.html" import icon %}
+{% from "_icons.html" import icon, logo_mark %}
 {# A thick, two-sided QR tag in 3D. Needs: qr_src, tag_name #}
 <div class="tag3d" data-tag3d>
     <div class="tag3d-face tag3d-front">
@@ -10,8 +10,8 @@
     </div>
     <div class="tag3d-face tag3d-back">
         <span class="tag3d-hole"></span>
-        <div class="tag3d-logo">{{ icon("tag", 28) }}</div>
-        <p class="tag3d-back-title">Lost Item Tracker</p>
+        <div class="tag3d-logo">{{ logo_mark(56, "logo-tag-" ~ (tag_name|default("x")|lower|replace(" ", "-"))) }}</div>
+        <p class="tag3d-back-title">Tagback</p>
         <p class="tag3d-back-text">Scanning tells the owner where you found this. Their contact details stay private.</p>
         <p class="tag3d-back-small">Thank you for being kind.</p>
         <span class="tag3d-shine"></span>

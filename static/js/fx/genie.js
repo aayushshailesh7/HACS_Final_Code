@@ -1,5 +1,5 @@
 // #5 Genie scroll: as you scroll, a card bends and pours itself into a target, like a window minimizing.
-import { reducedMotion, visibleLoop, stickyProgress, clamp, lerp, smooth } from "./util.js";
+import { reducedMotion, visibleLoop, stickyProgress, clamp, lerp, smooth, onWidthChange } from "./util.js";
 
 const SLICES = 40;
 
@@ -38,7 +38,7 @@ export function initGenie(section) {
         source.style.visibility = "hidden";
     };
     build();
-    window.addEventListener("resize", build);
+    onWidthChange(build);
 
     let p = 0;
     visibleLoop(section, () => {

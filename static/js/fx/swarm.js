@@ -1,5 +1,5 @@
 // #10 Agentic build: a swarm of little agents claims bricks one by one and builds each stat, then moves on.
-import { reducedMotion, visibleLoop, fitCanvas, lerp } from "./util.js";
+import { reducedMotion, visibleLoop, fitCanvas, lerp, onWidthChange } from "./util.js";
 
 const CELL = 7;
 
@@ -71,7 +71,7 @@ export function initSwarm(canvas) {
 
     nextWord();
     canvas.addEventListener("click", nextWord);
-    window.addEventListener("resize", () => {
+    onWidthChange(() => {
         ({ ctx, w, h } = fitCanvas(canvas));
         wordIndex = Math.max(0, wordIndex - 1);
         nextWord();

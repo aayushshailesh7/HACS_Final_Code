@@ -4,27 +4,28 @@
 {% block content %}
 <div class="page-header">
     <div>
-        <h1>Stats</h1>
-        <p class="subtitle">How the Lost Item Tracker is doing. Only totals are shown, never personal details.</p>
+        <h1>By the <em>numbers</em></h1>
+        <p class="subtitle">How Tagback is doing. Only totals are shown, never personal details.</p>
+        {% if stats.demo %}<p class="demo-note">Includes {{ "{:,}".format(stats.demo) }} demo items generated to show the site in use.</p>{% endif %}
     </div>
 </div>
 
 <div class="card swarm-card">
     <canvas class="swarm-canvas" data-swarm aria-hidden="true"
-        data-words='{{ [stats.total ~ " ITEMS", stats.found ~ " FOUND", stats.scans ~ " SCANS", stats.lost ~ " LOST"]|tojson|forceescape }}'
+        data-words='{{ ["{:,}".format(stats.total) ~ " ITEMS", "{:,}".format(stats.found) ~ " FOUND", "{:,}".format(stats.scans) ~ " SCANS", "{:,}".format(stats.lost) ~ " LOST"]|tojson|forceescape }}'
         data-captions='{{ ["items registered", "items marked found", "finds reported", "items currently lost"]|tojson|forceescape }}'
         data-caption="#swarm-caption"></canvas>
     <div class="swarm-caption"><span>A swarm is building: <strong id="swarm-caption">items registered</strong></span><span>Click to build the next one</span></div>
 </div>
 
 <div class="stats-grid">
-    <div class="stat-card"><span class="label">Items registered</span><span class="number">{{ stats.total }}</span></div>
-    <div class="stat-card"><span class="label">Owners</span><span class="number">{{ stats.owners }}</span></div>
-    <div class="stat-card"><span class="label">Finds reported</span><span class="number">{{ stats.scans }}</span></div>
+    <div class="stat-card"><span class="label">Items registered</span><span class="number">{{ "{:,}".format(stats.total) }}</span></div>
+    <div class="stat-card"><span class="label">Owners</span><span class="number">{{ "{:,}".format(stats.owners) }}</span></div>
+    <div class="stat-card"><span class="label">Finds reported</span><span class="number">{{ "{:,}".format(stats.scans) }}</span></div>
 </div>
 <div class="stats-grid">
-    <div class="stat-card"><span class="label"><span class="dot" style="background: var(--red)"></span>Currently lost</span><span class="number">{{ stats.lost }}</span></div>
-    <div class="stat-card"><span class="label"><span class="dot" style="background: var(--green)"></span>Found</span><span class="number">{{ stats.found }}</span></div>
+    <div class="stat-card"><span class="label"><span class="dot" style="background: var(--red)"></span>Currently lost</span><span class="number">{{ "{:,}".format(stats.lost) }}</span></div>
+    <div class="stat-card"><span class="label"><span class="dot" style="background: var(--green)"></span>Found</span><span class="number">{{ "{:,}".format(stats.found) }}</span></div>
     <div class="stat-card"><span class="label">Items ever scanned</span><span class="number">{{ stats.reunite_rate }}%</span></div>
 </div>
 {% endblock %}

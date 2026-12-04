@@ -1,4 +1,4 @@
-"""Lost Item Tracker - a Flask app that helps return lost belongings using QR codes."""
+"""Tagback (formerly Lost Item Tracker) - a Flask app that helps return lost belongings using QR codes."""
 
 import json
 import os
@@ -220,7 +220,7 @@ def notify_owner(item, scan):
         return False
 
     msg = EmailMessage()
-    msg["Subject"] = f"Your {item['item_name']} was found!"
+    msg["Subject"] = f"Tagback: your {item['item_name']} was found!"
     msg["From"] = os.environ.get("MAIL_FROM", os.environ.get("SMTP_USER", "no-reply@localhost"))
     msg["To"] = item["owner_email"]
     msg.set_content(body)
@@ -554,6 +554,8 @@ def dashboard():
         stats[status] = sum(1 for i in items if i["status"] == status)
     reunited = sum(1 for i in items if i["scan_history"])
     stats["reunite_rate"] = round(100 * reunited / stats["total"]) if stats["total"] else 0
+    # Items seeded to demo the site are flagged, so the page can say so.
+    stats["demo"] = sum(1 for i in items if i.get("demo"))
     return render_template("dashboard.html", stats=stats)
 
 

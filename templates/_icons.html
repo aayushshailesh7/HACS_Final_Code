@@ -20,3 +20,19 @@
 {%- endif -%}
 </svg>
 {%- endmacro %}
+
+{# Tagback logo mark: a luggage tag with a "return" arrow. uid keeps gradient ids unique on a page. #}
+{% macro logo_mark(size=30, uid="lg") -%}
+<svg class="logo-mark" width="{{ size }}" height="{{ size }}" viewBox="0 0 32 32" aria-hidden="true">
+    <defs><linearGradient id="{{ uid }}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d6bff"/><stop offset="1" stop-color="#4532c9"/></linearGradient></defs>
+    <rect width="32" height="32" rx="9" fill="url(#{{ uid }})"/>
+    <path d="M17.2 6.2h7.1a1.5 1.5 0 0 1 1.5 1.5v7.1a1.5 1.5 0 0 1-.44 1.06l-9.3 9.3a1.6 1.6 0 0 1-2.26 0l-6.94-6.94a1.6 1.6 0 0 1 0-2.26l9.3-9.3a1.5 1.5 0 0 1 1.06-.44z" fill="#fff"/>
+    <circle cx="21.6" cy="10.4" r="1.7" fill="#5b4bdb"/>
+    <path d="M12.6 19.6a3.6 3.6 0 1 1 5.1 0" fill="none" stroke="#5b4bdb" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M10.9 17.6l1.7 2.1 2.1-1.6" fill="none" stroke="#5b4bdb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+{%- endmacro %}
+
+{% macro wordmark() -%}
+<span class="wordmark">tag<b>back</b></span>
+{%- endmacro %}

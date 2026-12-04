@@ -1,5 +1,5 @@
 // #9 Cylinder carousel: cards wrapped around a 3D drum that turns by itself and can be spun.
-import { reducedMotion, visibleLoop, trackDrag } from "./util.js";
+import { reducedMotion, visibleLoop, trackDrag, onWidthChange } from "./util.js";
 
 export function initCylinder(stage) {
     const ring = stage.querySelector("[data-cylinder-ring]");
@@ -16,7 +16,7 @@ export function initCylinder(stage) {
         });
     };
     layout();
-    window.addEventListener("resize", layout);
+    onWidthChange(layout);
 
     let angle = 0;
     let velocity = reducedMotion ? 0 : -0.12;

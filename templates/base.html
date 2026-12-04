@@ -1,12 +1,15 @@
-{% from "_icons.html" import icon %}
+{% from "_icons.html" import icon, logo_mark, wordmark %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <title>{% block title %}{% endblock %} · Lost Item Tracker</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bdb'/%3E%3Cpath d='M23 17.4 17.4 23a1.6 1.6 0 0 1-2.3 0L8 16V8h8l7 7a1.6 1.6 0 0 1 0 2.4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <title>{% block title %}{% endblock %} · Tagback</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237d6bff'/%3E%3Cstop offset='1' stop-color='%234532c9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url%28%23g%29'/%3E%3Cpath d='M17.2 6.2h7.1a1.5 1.5 0 0 1 1.5 1.5v7.1a1.5 1.5 0 0 1-.44 1.06l-9.3 9.3a1.6 1.6 0 0 1-2.26 0l-6.94-6.94a1.6 1.6 0 0 1 0-2.26l9.3-9.3a1.5 1.5 0 0 1 1.06-.44z' fill='%23fff'/%3E%3Ccircle cx='21.6' cy='10.4' r='1.7' fill='%235b4bdb'/%3E%3Cpath d='M12.6 19.6a3.6 3.6 0 1 1 5.1 0' fill='none' stroke='%235b4bdb' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M10.9 17.6l1.7 2.1 2.1-1.6' fill='none' stroke='%235b4bdb' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preload" href="{{ url_for('static', filename='fonts/inter-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ url_for('static', filename='fonts/bricolage-grotesque-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='fx.css') }}">
     <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");</script>
@@ -15,9 +18,9 @@
 <body class="{% block body_class %}{% endblock %}">
     <header class="site-header">
         <div class="inner">
-            <a href="{{ url_for('home') }}" class="brand">
-                <span class="brand-mark">{{ icon("tag", 16) }}</span>
-                <span class="brand-text">Lost Item Tracker</span>
+            <a href="{{ url_for('home') }}" class="brand" aria-label="Tagback home">
+                {{ logo_mark(30, "logo-header") }}
+                {{ wordmark() }}
             </a>
             <nav class="nav-links" aria-label="Main">
                 {% if logged_in_email %}
@@ -51,7 +54,7 @@
 
     {% block footer %}
     <footer class="site-footer">
-        Lost Item Tracker &middot; <a href="{{ url_for('dashboard') }}">Stats</a>
+        <span class="footer-brand">{{ logo_mark(18, "logo-footer") }} Tagback</span> &middot; <a href="{{ url_for('dashboard') }}">Stats</a>
     </footer>
     {% endblock %}
     <script type="module" src="{{ url_for('static', filename='js/fx/main.js') }}"></script>

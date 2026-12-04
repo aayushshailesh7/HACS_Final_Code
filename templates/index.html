@@ -11,13 +11,13 @@
     <div class="hx-hero-inner">
         <span class="eyebrow eyebrow-light" data-reveal>QR tags for everyday things</span>
         <svg class="liquid" viewBox="0 0 1200 420" data-liquid role="img" aria-labelledby="liquid-title">
-            <title id="liquid-title">Lost something? Found it.</title>
+            <title id="liquid-title">Lost something? Found everything.</title>
             <defs>
-                <filter id="goo" x="-30%" y="-30%" width="160%" height="160%">
+                <filter id="goo" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1800" height="1020">
                     <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/>
                     <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/>
                 </filter>
-                <mask id="liquid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="420">
+                <mask id="liquid-mask" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1800" height="1020">
                     <g filter="url(#goo)" data-liquid-blobs></g>
                 </mask>
             </defs>
@@ -26,10 +26,10 @@
                 <text x="600" y="345">SOMETHING?</text>
             </g>
             <g mask="url(#liquid-mask)">
-                <rect width="1200" height="420" class="liquid-fill"/>
+                <rect x="-300" y="-300" width="1800" height="1020" class="liquid-fill"/>
                 <g class="liquid-reveal">
                     <text x="600" y="170">FOUND</text>
-                    <text x="600" y="345">IT.</text>
+                    <text x="600" y="345">EVERYTHING.</text>
                 </g>
             </g>
         </svg>
@@ -51,8 +51,8 @@
     <p class="hx-big">
         <span class="line" data-reveal>Keys, bottles and laptops</span>
         <span class="line" data-reveal style="--d: .08s">go missing every day.</span>
-        <span class="line muted-line" data-reveal style="--d: .16s">Most get picked up by someone</span>
-        <span class="line muted-line" data-reveal style="--d: .24s">who has no idea whose they are.</span>
+        <span class="line muted-line" data-reveal style="--d: .16s"><em>Most get picked up by someone</em></span>
+        <span class="line muted-line" data-reveal style="--d: .24s"><em>who has no idea whose they are.</em></span>
     </p>
 </section>
 
@@ -62,7 +62,7 @@
         <div class="hx-tag-grid">
             <div class="hx-tag-copy">
                 <span class="eyebrow">Meet the tag</span>
-                <h2 class="hx-h2">One tag.<br>Two sides.</h2>
+                <h2 class="hx-h2">One tag.<br><em>Two sides.</em></h2>
                 <ol class="hx-tag-steps">
                     <li data-tag-step><strong>Front:</strong> a QR code anyone's phone camera can read. No app needed.</li>
                     <li data-tag-step><strong>Back:</strong> tells the finder what scanning does, so they trust it.</li>
@@ -82,7 +82,7 @@
     <div class="hx-inner hx-split">
         <div>
             <span class="eyebrow">One scan later</span>
-            <h2 class="hx-h2" data-reveal>From lost to found,<br>in one scan.</h2>
+            <h2 class="hx-h2" data-reveal>From lost to found,<br><em>in one scan.</em></h2>
             <p class="hx-p" data-reveal style="--d: .1s">When someone scans the tag and says where they found it, your item's status changes and you see exactly where to go.</p>
         </div>
         <div class="scan-demo" data-scan-demo>
@@ -112,7 +112,7 @@
         <div class="hx-inner hx-genie-layout">
             <div class="hx-genie-copy">
                 <span class="eyebrow">Lost it?</span>
-                <h2 class="hx-h2">Mark it lost.<br>The tag takes it from there.</h2>
+                <h2 class="hx-h2">Mark it lost.<br><em>The tag takes it from there.</em></h2>
                 <p class="hx-p genie-done" data-genie-done>Your tag is now on watch. The next person to scan it can tell you where your item is.</p>
             </div>
             <div class="genie-holder">
@@ -144,7 +144,7 @@
             <div class="hx-inner hx-split">
                 <div class="panel-copy">
                     <span class="eyebrow eyebrow-light">Built for the person who finds it</span>
-                    <h2 class="hx-h2">Three fields.<br>Ten seconds.<br>No app.</h2>
+                    <h2 class="hx-h2">Three fields.<br>Ten seconds.<br><em>No app.</em></h2>
                     <p class="hx-p">Finders land on a simple page that works on any phone. They say where it was, add a note if they like, and tap Notify.</p>
                 </div>
                 <div class="phone">
@@ -166,7 +166,7 @@
 <section class="hx-section hx-cylinder-section" data-fly="Tag anything">
     <div class="hx-inner center">
         <span class="eyebrow">Tag anything</span>
-        <h2 class="hx-h2" data-reveal>Where to stick it.</h2>
+        <h2 class="hx-h2" data-reveal>Where to <em>stick it.</em></h2>
         <p class="hx-p hx-p-center" data-reveal style="--d: .1s">Drag the drum to browse tips for the things people lose most.</p>
     </div>
     <div class="cylinder" data-cylinder>
@@ -199,7 +199,7 @@
         <div class="hx-split hx-split-top">
             <div>
                 <span class="eyebrow">The lost and found bin</span>
-                <h2 class="hx-h2" data-reveal>Everything ends up here.</h2>
+                <h2 class="hx-h2" data-reveal>Everything <em>ends up here.</em></h2>
             </div>
             <p class="hx-p" data-reveal style="--d: .1s">Grab something and throw it. Click empty space to make a wave. Unless it has a tag, nobody knows whose any of this is.</p>
         </div>
@@ -220,7 +220,7 @@
 <section class="hx-section" data-fly="How it works">
     <div class="hx-inner">
         <span class="eyebrow">How it works</span>
-        <h2 class="hx-h2" data-reveal>Four steps. About two minutes.</h2>
+        <h2 class="hx-h2" data-reveal>Four steps. <em>About two minutes.</em></h2>
         <div class="steps hx-steps">
             {% for title, text in [
                 ("Register", "Add your item and create a free account."),
@@ -242,10 +242,10 @@
 <section class="hx-tunnel" data-tunnel data-fly="Ready?">
     <canvas aria-hidden="true"></canvas>
     <div class="hx-tunnel-content">
-        <h2 class="hx-tunnel-title">Never lose track again.</h2>
+        <h2 class="hx-tunnel-title">Never lose track <em>again.</em></h2>
         <p>Register your first item. It's free and takes two minutes.</p>
         <a href="{{ url_for('register') }}" class="btn btn-large btn-light" data-warp>{{ icon("plus") }} Get started</a>
-        <p class="hx-tunnel-foot">Lost Item Tracker &middot; <a href="{{ url_for('dashboard') }}">Stats</a></p>
+        <p class="hx-tunnel-foot">Tagback &middot; <a href="{{ url_for('dashboard') }}">Stats</a></p>
     </div>
 </section>
 

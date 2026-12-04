@@ -1,4 +1,6 @@
-# Lost Item Tracker
+# Tagback
+
+*Formerly the Lost Item Tracker.*
 
 A Flask web app that helps people get lost belongings back. Owners register an
 item, print a QR code tag and stick it on the item. Whoever finds it scans the
@@ -102,3 +104,16 @@ Old `items.json` files still load: they are converted to the new format
 automatically. Items registered before accounts existed have no password, so
 the first person to register with that email creates the account and gets
 access to those items.
+
+## Demo data
+
+The live site's Stats page includes a few thousand generated demo items so it
+looks lived in, and the page says so. To do the same:
+
+```bash
+python scripts/seed_demo.py items.json items-with-demo.json
+```
+
+Demo items are flagged `"demo": true` and use owners on the reserved
+`.invalid` domain, so no email is ever sent to them and nobody can log in as
+them. Rerunning replaces the earlier demo data and keeps real items.

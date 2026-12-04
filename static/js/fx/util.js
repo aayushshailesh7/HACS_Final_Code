@@ -53,6 +53,24 @@ export function enterProgress(el) {
     return clamp((window.innerHeight - r.top) / r.height);
 }
 
+/**
+ * Run fn after the window's *width* changes and resizing has settled.
+ * Phones fire resize whenever the address bar shows or hides, which only
+ * changes the height, so those events are ignored.
+ */
+export function onWidthChange(fn, wait = 200) {
+    let width = window.innerWidth;
+    let timer = 0;
+    window.addEventListener("resize", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (window.innerWidth === width) return;
+            width = window.innerWidth;
+            fn();
+        }, wait);
+    });
+}
+
 /** Size a canvas for the screen's pixel density; returns its 2D context and CSS size. */
 export function fitCanvas(canvas) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);

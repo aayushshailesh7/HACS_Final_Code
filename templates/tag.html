@@ -1,10 +1,11 @@
-{% from "_icons.html" import icon %}
+{% from "_icons.html" import icon, logo_mark %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tag for {{ item.item_name }} · Lost Item Tracker</title>
+    <title>Tag for {{ item.item_name }} · Tagback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="print-page">
@@ -13,6 +14,7 @@
         <button onclick="window.print()" class="btn">{{ icon("printer") }} Print</button>
     </div>
     <div class="tag">
+        <p class="tag-brand">{{ logo_mark(22, "logo-print") }} Tagback</p>
         <p class="tag-heading">IF FOUND, PLEASE SCAN</p>
         <img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code">
         <p class="tag-item">{{ item.item_name }}</p>

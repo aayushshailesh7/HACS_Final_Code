@@ -1,11 +1,11 @@
 // #7 Hyperspace tunnel: stars stream past, faster the closer you get to the very bottom of the page.
-import { reducedMotion, visibleLoop, fitCanvas, enterProgress, lerp } from "./util.js";
+import { reducedMotion, visibleLoop, fitCanvas, enterProgress, lerp, onWidthChange } from "./util.js";
 
 export function initTunnel(section) {
     const canvas = section.querySelector("canvas");
     const cta = section.querySelector("[data-warp]");
     let { ctx, w, h } = fitCanvas(canvas);
-    window.addEventListener("resize", () => ({ ctx, w, h } = fitCanvas(canvas)));
+    onWidthChange(() => ({ ctx, w, h } = fitCanvas(canvas)));
 
     const STARS = Math.round(Math.min(1100, (w * h) / 900));
     const stars = Array.from({ length: STARS }, () => spawn(Math.random()));

@@ -1,5 +1,5 @@
 // #1 Liquid cursor reveal: a gooey blob follows the pointer and uncovers a second headline.
-import { reducedMotion, visibleLoop, lerp } from "./util.js";
+import { reducedMotion, visibleLoop, lerp, clamp } from "./util.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -37,8 +37,9 @@ export function initLiquid(svg) {
 
     area.addEventListener("pointermove", (e) => {
         const p = toSvg(e);
-        target.x = p.x;
-        target.y = p.y;
+        // Keep the blob over the words so it never runs off the edge.
+        target.x = clamp(p.x, 90, W - 90);
+        target.y = clamp(p.y, 50, H - 50);
         pointerInside = true;
         lastPointer = performance.now();
     });
@@ -48,7 +49,7 @@ export function initLiquid(svg) {
         // With no pointer around (or on phones), the blob wanders by itself.
         const autopilot = !pointerInside && t - lastPointer > 1800;
         if (autopilot) {
-            target.x = W / 2 + W * 0.33 * Math.sin(t * 0.00055);
+            target.x = W / 2 + W * 0.3 * Math.sin(t * 0.00055);
             target.y = H / 2 + H * 0.28 * Math.sin(t * 0.0013 + 1);
         }
 
@@ -60,7 +61,7 @@ export function initLiquid(svg) {
         speed = lerp(speed, Math.hypot(head.x - px, head.y - py) / dt, 0.15);
 
         const visible = pointerInside || autopilot;
-        const baseRadius = visible ? 62 + Math.min(speed * 2.2, 70) : 0;
+        const baseRadius = visible ? 64 + Math.min(speed * 1.4, 36) : 0;
 
         blobs.forEach((b, i) => {
             if (i > 0) {
