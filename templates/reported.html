@@ -1,23 +1,24 @@
 {% extends "base.html" %}
-{% block title %}Owner Notified{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}Owner notified{% endblock %}
+{% block main_class %}narrow{% endblock %}
 {% block content %}
-<h1>Well Done!</h1>
-<p class="subtitle">You are helping reunite someone with their valued belongings.</p>
-
-<div class="success-box">
-    <p><strong>{{ owner_first_name }}</strong> has now been notified that their <strong>{{ item.item_name }}</strong> was found.</p>
+<div class="centered-header">
+    <div class="hero-icon success">{{ icon("check", 26) }}</div>
+    <h1>Thank you, {{ finder_name }}!</h1>
+    <p class="subtitle">{{ owner_first_name }} has been told that their <strong>{{ item.item_name }}</strong> was found.</p>
 </div>
 
-<div class="info-box">
-    <h3>What will happen now:</h3>
-    <ol>
-        <li>The owner will receive a notification with your location info.</li>
-        <li>They can view all the details in their item history.</li>
-        <li>Please keep the item safe until they can retrieve it.</li>
+<div class="card">
+    <h2 class="card-title" style="margin-bottom: 12px;">What happens now</h2>
+    <ol class="steps-list">
+        <li>The owner gets your report with the location.</li>
+        <li>If you left contact details, they may get in touch.</li>
+        <li>Please keep the item safe, or leave it somewhere sensible like a front desk.</li>
     </ol>
 </div>
 
-<p class="thanks">Thanks for being someone's hero, <strong>{{ finder_name }}</strong>!</p>
-
-<a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+<div class="form-actions" style="justify-content: center;">
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to home</a>
+</div>
 {% endblock %}

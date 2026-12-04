@@ -1,77 +1,83 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}{{ item.item_name }}{% endblock %}
 {% block content %}
-<h1>{{ item.item_name }}</h1>
+<a href="{{ url_for('my_items') }}" class="btn btn-ghost btn-small" style="margin: -8px 0 12px -12px;">{{ icon("arrow-left", 16) }} My items</a>
 
-<p class="center">{% with status = item.status %}{% include "_status_badge.html" %}{% endwith %}</p>
+<div class="page-header">
+    <div>
+        <div class="item-title"><h1>{{ item.item_name }}</h1> {% with status = item.status %}{% include "_status_badge.html" %}{% endwith %}</div>
+        <p class="subtitle">Registered {{ item.registered }}</p>
+    </div>
+    <a href="{{ url_for('edit_item', item_id=item_id) }}" class="btn btn-secondary">{{ icon("edit", 16) }} Edit</a>
+</div>
 
 {% if new_reports %}
-<div class="success-box">
-    <strong>{{ new_reports }} new report{{ 's' if new_reports > 1 }}!</strong> Someone found your item. See the details below.
+<div class="callout callout-success">
+    {{ icon("bell") }}<span><strong>{{ new_reports }} new report{{ 's' if new_reports > 1 }}!</strong> Someone found your item. See the details below.</span>
 </div>
 {% endif %}
 
-<div class="info-box">
-    <p><strong>Owner:</strong> {{ item.owner_name }}</p>
-    <p><strong>Email:</strong> {{ item.owner_email }}</p>
-    <p><strong>Registered:</strong> {{ item.registered }}</p>
-    {% if item.description %}
-    <p><strong>Description:</strong> {{ item.description }}</p>
-    {% endif %}
-    <p><a href="{{ url_for('edit_item', item_id=item_id) }}">Edit name or description</a></p>
-</div>
+<div class="grid-2">
+    <div>
+        <div class="card">
+            <div class="card-header"><h2 class="card-title">Status</h2></div>
+            <form method="POST" action="{{ url_for('update_status', item_id=item_id) }}" class="segmented" aria-label="Item status">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                {% for status in statuses %}
+                <button type="submit" name="status" value="{{ status }}" class="is-{{ status }}{% if item.status == status %} selected{% endif %}"{% if item.status == status %} aria-pressed="true"{% endif %}>{{ status|capitalize }}</button>
+                {% endfor %}
+            </form>
+            <p class="hint" style="margin-top: 10px;">Mark it <strong>Lost</strong> so finders know you're looking for it.</p>
+        </div>
 
-<h2>Change Status</h2>
-<div class="buttons">
-    {% for status in statuses %}
-    <form method="POST" action="{{ url_for('update_status', item_id=item_id) }}" class="inline-form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <input type="hidden" name="status" value="{{ status }}">
-        <button type="submit" class="btn btn-small {% if item.status == status %}{{ 'btn-danger' if status == 'lost' else 'btn-success' }}{% else %}btn-secondary{% endif %}">{{ status|capitalize }}</button>
-    </form>
-    {% endfor %}
-</div>
+        <div class="card">
+            <div class="card-header"><h2 class="card-title">Details</h2></div>
+            <dl class="details">
+                <dt>Owner</dt><dd>{{ item.owner_name }}</dd>
+                <dt>Email</dt><dd>{{ item.owner_email }}</dd>
+                <dt>Description</dt><dd>{{ item.description or '-' }}</dd>
+                <dt>Times found</dt><dd>{{ item.scan_history|length }}</dd>
+            </dl>
+        </div>
 
-<div class="qr-box">
-    <h2>QR Code</h2>
-    <img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code for {{ item.item_name }}">
-    <p><strong>Item ID:</strong> {{ item_id }}</p>
-    <div class="buttons">
-        <a href="{{ url_for('print_tag', item_id=item_id) }}" class="btn btn-small">Print Tag</a>
-        <a href="{{ url_for('generate_qr', item_id=item_id, download=1) }}" class="btn btn-small btn-secondary">Download PNG</a>
+        <div class="card">
+            <div class="card-header"><h2 class="card-title">Scan history</h2></div>
+            {% if item.scan_history %}
+            <ul class="timeline">
+                {% for scan in item.scan_history|reverse %}
+                <li>
+                    <div class="when">{{ scan.time }}</div>
+                    <div class="where">{{ scan.location }}</div>
+                    <div class="who">
+                        Found by {{ scan.finder_name or 'Unknown' }}{% if scan.finder_contact %} &middot; {{ scan.finder_contact }}{% endif %}
+                    </div>
+                    {% if scan.message %}<div class="message">"{{ scan.message }}"</div>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="muted">No one has scanned this tag yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div>
+        <div class="card qr-card">
+            <div class="card-header"><h2 class="card-title">QR tag</h2></div>
+            <div class="qr-frame"><img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code for {{ item.item_name }}"></div>
+            <p class="qr-id">ID {{ item_id }}</p>
+            <div class="buttons">
+                <a href="{{ url_for('print_tag', item_id=item_id) }}" class="btn btn-small">{{ icon("printer", 16) }} Print</a>
+                <a href="{{ url_for('generate_qr', item_id=item_id, download=1) }}" class="btn btn-small btn-secondary">{{ icon("download", 16) }} Download</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h2 class="card-title">Danger zone</h2></div>
+            <p class="muted" style="font-size: 0.9rem;">Deleting this item stops its QR tag from working.</p>
+            <a href="{{ url_for('delete_item', item_id=item_id) }}" class="btn btn-small btn-danger-outline">{{ icon("trash", 16) }} Delete item</a>
+        </div>
     </div>
 </div>
-
-<h2>Scan History</h2>
-{% if item.scan_history %}
-<div class="table-wrap">
-<table>
-    <tr>
-        <th>Time</th>
-        <th>Location</th>
-        <th>Found By</th>
-        <th>Message</th>
-    </tr>
-    {% for scan in item.scan_history|reverse %}
-    <tr>
-        <td>{{ scan.time }}</td>
-        <td>{{ scan.location }}</td>
-        <td>
-            {{ scan.finder_name or 'Unknown' }}
-            {% if scan.finder_contact %}<br><small>{{ scan.finder_contact }}</small>{% endif %}
-        </td>
-        <td>{{ scan.message or '-' }}</td>
-    </tr>
-    {% endfor %}
-</table>
-</div>
-{% else %}
-<p class="empty">No scans yet.</p>
-{% endif %}
-
-<div class="buttons">
-    <a href="{{ url_for('delete_item', item_id=item_id) }}" class="btn btn-small btn-danger">Delete Item</a>
-</div>
-
-<a href="{{ url_for('my_items') }}" class="back-link">Back to My Items</a>
 {% endblock %}

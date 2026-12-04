@@ -1,27 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Log In{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}Log in{% endblock %}
+{% block main_class %}narrow{% endblock %}
 {% block content %}
-<h1>View My Items</h1>
-<p class="subtitle">Log in with the email and password you registered with</p>
-
-<form method="POST" action="{{ url_for('login') }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <input type="hidden" name="next" value="{{ next }}">
-
-    <label for="email">Your Email</label>
-    <input type="email" id="email" name="email" value="{{ email }}" placeholder="e.g., ratplanet@school.net" maxlength="120" required autofocus>
-
-    <label for="password">Password</label>
-    <input type="password" id="password" name="password" required>
-
-    <div class="buttons">
-        <button type="submit" class="btn">Log In</button>
-    </div>
-</form>
-
-<div class="info-box">
-    <p><strong>New here?</strong> <a href="{{ url_for('register') }}">Register your first item</a> to create an account.</p>
+<div class="centered-header">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Log in to see and manage your items.</p>
 </div>
 
-<a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+<div class="card">
+    <form method="POST" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ email }}" placeholder="you@school.net" maxlength="120" autocomplete="email" required autofocus>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-block btn-large">Log in</button>
+    </form>
+</div>
+
+<p class="form-footer">New here? <a href="{{ url_for('register') }}">Register your first item</a></p>
 {% endblock %}

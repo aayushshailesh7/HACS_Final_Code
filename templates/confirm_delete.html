@@ -1,29 +1,24 @@
 {% extends "base.html" %}
-{% block title %}Delete Item{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}Delete item{% endblock %}
+{% block main_class %}narrow{% endblock %}
 {% block content %}
-<h1>Delete Item?</h1>
-
-<div class="warning-box">
-    <p><strong>Warning:</strong> This action cannot be undone.</p>
+<div class="centered-header">
+    <div class="hero-icon danger">{{ icon("trash", 24) }}</div>
+    <h1>Delete {{ item.item_name }}?</h1>
+    <p class="subtitle">This can't be undone. Its QR tag will stop working.</p>
 </div>
 
-<div class="info-box">
-    <p><strong>Item:</strong> {{ item.item_name }}</p>
-    <p><strong>Owner:</strong> {{ item.owner_name }}</p>
-    <p><strong>Registered:</strong> {{ item.registered }}</p>
-    <p><strong>Total Scans:</strong> {{ item.scan_history|length }}</p>
+<div class="card">
+    <dl class="details">
+        <dt>Item</dt><dd>{{ item.item_name }}</dd>
+        <dt>Registered</dt><dd>{{ item.registered }}</dd>
+        <dt>Times found</dt><dd>{{ item.scan_history|length }}</dd>
+    </dl>
+    <form method="POST" action="{{ url_for('delete_item', item_id=item_id) }}" class="form-actions">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-danger">Delete forever</button>
+        <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">Keep it</a>
+    </form>
 </div>
-
-<div class="confirm-text">
-    <p>Are you sure that you want to delete <strong>{{ item.item_name }}</strong>?</p>
-    <p>The QR code will no longer work after deletion.</p>
-</div>
-
-<form method="POST" action="{{ url_for('delete_item', item_id=item_id) }}">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div class="buttons">
-        <button type="submit" class="btn btn-danger">Delete Forever...</button>
-        <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">I Want To Keep It!</a>
-    </div>
-</form>
 {% endblock %}

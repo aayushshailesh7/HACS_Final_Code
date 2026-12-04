@@ -1,35 +1,34 @@
 {% extends "base.html" %}
-{% block title %}Item Registered{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}Item registered{% endblock %}
+{% block main_class %}narrow{% endblock %}
 {% block content %}
-<h1>Success!</h1>
-<p class="subtitle">Your item has now been registered.</p>
-
-<div class="success-box">
-    <p><strong>{{ item_name }}</strong> is now safely in the system!</p>
+<div class="centered-header">
+    <div class="hero-icon success">{{ icon("check", 26) }}</div>
+    <h1>Success!</h1>
+    <p class="subtitle"><strong>{{ item_name }}</strong> is registered. Here's its QR tag.</p>
 </div>
 
-<div class="qr-box">
-    <h2>Your QR Code:</h2>
-    <img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code for {{ item_name }}">
-    <p><strong>Item ID:</strong> {{ item_id }}</p>
+<div class="card qr-card">
+    <div class="qr-frame"><img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code for {{ item_name }}"></div>
+    <p class="qr-id">ID {{ item_id }}</p>
     <div class="buttons">
-        <a href="{{ url_for('print_tag', item_id=item_id) }}" class="btn btn-small">Print Tag</a>
-        <a href="{{ url_for('generate_qr', item_id=item_id, download=1) }}" class="btn btn-small btn-secondary">Download PNG</a>
+        <a href="{{ url_for('print_tag', item_id=item_id) }}" class="btn">{{ icon("printer") }} Print tag</a>
+        <a href="{{ url_for('generate_qr', item_id=item_id, download=1) }}" class="btn btn-secondary">{{ icon("download") }} Download</a>
     </div>
 </div>
 
-<div class="info-box">
-    <h3>Next Steps:</h3>
-    <ol>
-        <li>Print the tag or save the QR code above</li>
-        <li>Attach it to your item (sticker, tag, etc.)</li>
-        <li>If your item is lost, mark it as "Lost" in your items</li>
-        <li>Anyone who finds it can scan the code to notify you</li>
+<div class="card">
+    <h2 class="card-title" style="margin-bottom: 12px;">Next steps</h2>
+    <ol class="steps-list">
+        <li>Print the tag and stick it on your item.</li>
+        <li>If you lose it, mark it as <strong>Lost</strong> in My items.</li>
+        <li>When someone scans the tag, you'll see their report here.</li>
     </ol>
 </div>
 
-<div class="buttons">
-    <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn">View The Item's Details</a>
-    <a href="{{ url_for('register') }}" class="btn btn-secondary">Register Another Item</a>
+<div class="form-actions">
+    <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">View item</a>
+    <a href="{{ url_for('register') }}" class="btn btn-ghost">{{ icon("plus") }} Register another</a>
 </div>
 {% endblock %}

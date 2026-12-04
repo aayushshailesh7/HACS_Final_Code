@@ -1,80 +1,87 @@
 {% extends "base.html" %}
-{% block title %}My Items{% endblock %}
+{% from "_icons.html" import icon %}
+{% block title %}My items{% endblock %}
 {% block content %}
-<h1>My Items</h1>
-<p class="subtitle">{{ email }}</p>
+<div class="page-header">
+    <div>
+        <h1>My items</h1>
+        <p class="subtitle">{{ email }}</p>
+    </div>
+    <a href="{{ url_for('register') }}" class="btn">{{ icon("plus") }} Add item</a>
+</div>
 
 {% if stats.total %}
 <div class="stats-grid">
-    <a class="stat-card" href="{{ url_for('my_items') }}">
+    <a class="stat-card{% if not status_filter %} active{% endif %}" href="{{ url_for('my_items', q=query or None) }}">
+        <span class="label">All items</span>
         <span class="number">{{ stats.total }}</span>
-        <span class="label">Total</span>
     </a>
-    {% for status in ["safe", "lost", "found"] %}
-    <a class="stat-card{% if status_filter == status %} active{% endif %}" href="{{ url_for('my_items', status=status) }}">
+    {% for status, color in [("safe", "var(--blue)"), ("lost", "var(--red)"), ("found", "var(--green)")] %}
+    <a class="stat-card{% if status_filter == status %} active{% endif %}" href="{{ url_for('my_items', status=status, q=query or None) }}">
+        <span class="label"><span class="dot" style="background: {{ color }}"></span>{{ status|capitalize }}</span>
         <span class="number">{{ stats[status] }}</span>
-        <span class="label">{{ status|capitalize }}</span>
     </a>
     {% endfor %}
 </div>
 
-<form method="GET" action="{{ url_for('my_items') }}" class="search-form">
-    <input type="search" name="q" value="{{ query }}" placeholder="Search your items..." aria-label="Search your items">
+<form method="GET" action="{{ url_for('my_items') }}" class="toolbar" role="search">
+    <div class="search-input">
+        {{ icon("search", 16) }}
+        <input type="search" name="q" value="{{ query }}" placeholder="Search by name or description" aria-label="Search your items">
+    </div>
     {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
-    <button type="submit" class="btn btn-small">Search</button>
+    <button type="submit" class="btn btn-secondary">Search</button>
     {% if query or status_filter %}
-    <a href="{{ url_for('my_items') }}" class="btn btn-small btn-secondary">Clear</a>
+    <a href="{{ url_for('my_items') }}" class="btn btn-ghost">Clear</a>
     {% endif %}
 </form>
 
 <div class="items-list">
     {% for item in items %}
-    <div class="item-card{% if item.unread %} has-alert{% endif %}">
-        <h3>
-            {{ item.item_name }}
-            {% with status = item.status %}{% include "_status_badge.html" %}{% endwith %}
-            {% if item.unread %}<span class="status-badge status-new">{{ item.unread }} new report{{ 's' if item.unread > 1 }}</span>{% endif %}
-        </h3>
-        <p><strong>Registered:</strong> {{ item.registered }}</p>
-        <p><strong>Times Scanned:</strong> {{ item.scan_history|length }}</p>
-
-        {% if item.scan_history %}
-        <div class="alert-box">
-            <strong>Last found:</strong> {{ item.scan_history[-1].location }}
-            ({{ item.scan_history[-1].time }})
+    <div class="item-row{% if item.unread %} has-alert{% endif %}">
+        <div class="item-icon">{{ item.item_name[:1] }}</div>
+        <div class="item-main">
+            <div class="item-title">
+                <a href="{{ url_for('view_item', item_id=item.id) }}">{{ item.item_name }}</a>
+                {% with status = item.status %}{% include "_status_badge.html" %}{% endwith %}
+                {% if item.unread %}<span class="status-badge status-new">{{ item.unread }} new report{{ 's' if item.unread > 1 }}</span>{% endif %}
+            </div>
+            <div class="item-meta">
+                {% if item.scan_history %}
+                {{ icon("pin", 13) }} Last seen at {{ item.scan_history[-1].location }}<span class="sep">&bull;</span>{{ item.scan_history[-1].time }}
+                {% else %}
+                Registered {{ item.registered }}<span class="sep">&bull;</span>No scans yet
+                {% endif %}
+            </div>
         </div>
-        {% endif %}
-
         <div class="item-actions">
-            <a href="{{ url_for('view_item', item_id=item.id) }}" class="btn btn-small">View Details</a>
-            {% if item.status != "lost" %}
             <form method="POST" action="{{ url_for('update_status', item_id=item.id) }}" class="inline-form">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ request.full_path }}">
+                {% if item.status != "lost" %}
                 <input type="hidden" name="status" value="lost">
-                <input type="hidden" name="next" value="{{ url_for('my_items') }}">
-                <button type="submit" class="btn btn-small btn-danger">Mark Lost</button>
-            </form>
-            {% else %}
-            <form method="POST" action="{{ url_for('update_status', item_id=item.id) }}" class="inline-form">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-small btn-danger-outline">Mark lost</button>
+                {% else %}
                 <input type="hidden" name="status" value="safe">
-                <input type="hidden" name="next" value="{{ url_for('my_items') }}">
-                <button type="submit" class="btn btn-small btn-success">I Got It Back</button>
+                <button type="submit" class="btn btn-small btn-secondary">{{ icon("check", 14) }} Got it back</button>
+                {% endif %}
             </form>
-            {% endif %}
+            <a href="{{ url_for('view_item', item_id=item.id) }}" class="btn btn-small btn-secondary">Open</a>
         </div>
     </div>
     {% else %}
-    <p class="empty">No items match your search.</p>
+    <div class="empty-state">
+        <h2>No matching items</h2>
+        <p>Try a different search or clear the filters.</p>
+    </div>
     {% endfor %}
 </div>
 {% else %}
-<div class="info-box">
-    <p>You haven't registered any items yet.</p>
+<div class="card empty-state">
+    <div class="hero-icon">{{ icon("tag", 26) }}</div>
+    <h2>No items yet</h2>
+    <p>Register your first item to get its QR tag.</p>
+    <div class="buttons"><a href="{{ url_for('register') }}" class="btn">{{ icon("plus") }} Register an item</a></div>
 </div>
 {% endif %}
-
-<div class="buttons">
-    <a href="{{ url_for('register') }}" class="btn">Register New Item</a>
-</div>
 {% endblock %}

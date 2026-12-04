@@ -1,32 +1,50 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Home{% endblock %}
 {% block content %}
-<h1>Lost Item Tracker</h1>
-<p class="subtitle">Track your belongings with QR codes</p>
+<section class="hero">
+    <span class="eyebrow">QR tags for everyday things</span>
+    <h1>Lost something? <span class="accent">Let it find its way back.</span></h1>
+    <p class="lead">Put a QR tag on your bag, bottle or laptop. If someone finds it, they scan the tag and you get the news right away.</p>
+    <div class="buttons">
+        <a href="{{ url_for('register') }}" class="btn btn-large">{{ icon("plus") }} Register an item</a>
+        {% if logged_in_email %}
+        <a href="{{ url_for('my_items') }}" class="btn btn-large btn-secondary">View my items</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-large btn-secondary">Log in</a>
+        {% endif %}
+    </div>
+</section>
 
-<div class="buttons">
-    <a href="{{ url_for('register') }}" class="btn">Register New Item</a>
-    {% if logged_in_email %}
-    <a href="{{ url_for('my_items') }}" class="btn btn-secondary">View My Items</a>
-    {% else %}
-    <a href="{{ url_for('login') }}" class="btn btn-secondary">Log In</a>
-    {% endif %}
+<h2 class="section-title">How it works</h2>
+<div class="steps">
+    <div class="step">
+        <div class="step-number">1</div>
+        <h3>Register</h3>
+        <p>Add your item and create a free account.</p>
+    </div>
+    <div class="step">
+        <div class="step-number">2</div>
+        <h3>Tag it</h3>
+        <p>Print the QR tag and stick it on your item.</p>
+    </div>
+    <div class="step">
+        <div class="step-number">3</div>
+        <h3>Mark it lost</h3>
+        <p>Lost it? Update its status in one tap.</p>
+    </div>
+    <div class="step">
+        <div class="step-number">4</div>
+        <h3>Get it back</h3>
+        <p>A finder scans the tag and tells you where it is.</p>
+    </div>
 </div>
 
-<div class="info-box">
-    <h2>How It Works</h2>
-    <ol>
-        <li><strong>Register</strong> - Add your item and create a password-protected account.</li>
-        <li><strong>Print QR Code</strong> - Print the tag and attach it to your item.</li>
-        <li><strong>Mark as Lost</strong> - If you lose it, update the status through the website.</li>
-        <li><strong>Get Notified</strong> - When someone finds it, they scan the code and you get an alert (and an email if set up).</li>
-    </ol>
+<div class="card feature-strip">
+    <div class="icon-circle">{{ icon("shield", 20) }}</div>
+    <div>
+        <h3>Your details stay private</h3>
+        <p class="muted">Finders only see the item and your first name. Your email address is never shown to them.</p>
+    </div>
 </div>
-
-<div class="info-box">
-    <h2>Your Privacy</h2>
-    <p>People who find your item only see its name, its description and your first name. Your email address is never shown to them.</p>
-</div>
-
-<a href="{{ url_for('dashboard') }}" class="back-link">See how many items we've helped return</a>
 {% endblock %}

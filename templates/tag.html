@@ -1,14 +1,16 @@
+{% from "_icons.html" import icon %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Tag for {{ item.item_name }} - Lost Item Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tag for {{ item.item_name }} · Lost Item Tracker</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="print-page">
-    <div class="no-print buttons">
-        <button onclick="window.print()" class="btn">Print</button>
-        <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">Back</a>
+    <div class="print-toolbar no-print">
+        <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">{{ icon("arrow-left") }} Back</a>
+        <button onclick="window.print()" class="btn">{{ icon("printer") }} Print</button>
     </div>
     <div class="tag">
         <p class="tag-heading">IF FOUND, PLEASE SCAN</p>

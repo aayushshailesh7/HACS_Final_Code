@@ -1,19 +1,22 @@
 {% extends "base.html" %}
+{% from "_icons.html" import icon %}
 {% block title %}Stats{% endblock %}
 {% block content %}
-<h1>Tracker Stats</h1>
-<p class="subtitle">How the Lost Item Tracker is doing</p>
-
-<div class="stats-grid">
-    <div class="stat-card"><span class="number">{{ stats.total }}</span><span class="label">Items Registered</span></div>
-    <div class="stat-card"><span class="number">{{ stats.owners }}</span><span class="label">Owners</span></div>
-    <div class="stat-card"><span class="number">{{ stats.scans }}</span><span class="label">Finds Reported</span></div>
-    <div class="stat-card"><span class="number">{{ stats.lost }}</span><span class="label">Currently Lost</span></div>
-    <div class="stat-card"><span class="number">{{ stats.found }}</span><span class="label">Found</span></div>
-    <div class="stat-card"><span class="number">{{ stats.reunite_rate }}%</span><span class="label">Items Ever Scanned</span></div>
+<div class="page-header">
+    <div>
+        <h1>Stats</h1>
+        <p class="subtitle">How the Lost Item Tracker is doing. Only totals are shown, never personal details.</p>
+    </div>
 </div>
 
-<p class="hint center">Only totals are shown here. No names, emails or locations are made public.</p>
-
-<a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+<div class="stats-grid">
+    <div class="stat-card"><span class="label">Items registered</span><span class="number">{{ stats.total }}</span></div>
+    <div class="stat-card"><span class="label">Owners</span><span class="number">{{ stats.owners }}</span></div>
+    <div class="stat-card"><span class="label">Finds reported</span><span class="number">{{ stats.scans }}</span></div>
+</div>
+<div class="stats-grid">
+    <div class="stat-card"><span class="label"><span class="dot" style="background: var(--red)"></span>Currently lost</span><span class="number">{{ stats.lost }}</span></div>
+    <div class="stat-card"><span class="label"><span class="dot" style="background: var(--green)"></span>Found</span><span class="number">{{ stats.found }}</span></div>
+    <div class="stat-card"><span class="label">Items ever scanned</span><span class="number">{{ stats.reunite_rate }}%</span></div>
+</div>
 {% endblock %}
