@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Edit {{ item.item_name }}{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <h1>Edit item</h1>
+</div>
+
+<div class="card">
+    <form method="POST" action="{{ url_for('edit_item', item_id=item_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+            <label for="item_name">Item name</label>
+            <input type="text" id="item_name" name="item_name" value="{{ item.item_name }}" maxlength="80" required>
+        </div>
+        <div class="field">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea id="description" name="description" maxlength="500">{{ item.description }}</textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Save changes</button>
+            <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

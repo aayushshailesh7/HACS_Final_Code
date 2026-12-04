@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Not found{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <div class="hero-icon danger">{{ icon("search", 24) }}</div>
+    <h1>Item not found</h1>
+    <p class="subtitle">This tag isn't linked to an item anymore.</p>
+</div>
+<div class="card">
+    <h2 class="card-title" style="margin-bottom: 12px;">What you can do</h2>
+    <ul class="steps-list">
+        <li>Check that the QR code isn't damaged, then scan it again.</li>
+        <li>The owner may have deleted this item. If you have it, hand it in at a front desk or lost and found.</li>
+    </ul>
+</div>
+<div class="form-actions" style="justify-content: center;">
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to home</a>
+</div>
+{% endblock %}

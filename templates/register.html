@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Register item{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <h1>Register an item</h1>
+    <p class="subtitle">We'll create a QR tag you can stick on it.</p>
+</div>
+
+<form method="POST" action="{{ url_for('register') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="card">
+        <div class="card-header"><h2 class="card-title">Item</h2></div>
+        <div class="field">
+            <label for="item_name">Item name</label>
+            <input type="text" id="item_name" name="item_name" value="{{ form.item_name or '' }}" placeholder="e.g. Hydro Flask, laptop charger" maxlength="80" required autofocus>
+        </div>
+        <div class="field">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea id="description" name="description" placeholder="e.g. Blue with a sticker on the lid" maxlength="500">{{ form.description or '' }}</textarea>
+            <p class="hint">Finders will see this, so it helps them know they have the right thing.</p>
+        </div>
+    </div>
+
+    {% if logged_in_email %}
+    <div class="callout callout-info" style="margin-top: 20px;">
+        {{ icon("info") }}<span>This item will be added to <strong>{{ logged_in_email }}</strong>.</span>
+    </div>
+    {% else %}
+    <div class="card">
+        <div class="card-header"><h2 class="card-title">Your account</h2></div>
+        <div class="field">
+            <label for="owner_name">Your name</label>
+            <input type="text" id="owner_name" name="owner_name" value="{{ form.owner_name or '' }}" placeholder="e.g. Jordan Lee" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="field">
+            <label for="owner_email">Email</label>
+            <input type="email" id="owner_email" name="owner_email" value="{{ form.owner_email or '' }}" placeholder="you@school.net" maxlength="120" autocomplete="email" required>
+        </div>
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="6" autocomplete="new-password" required>
+            <p class="hint">New here? Choose a password of 6+ characters. Already have an account? Enter your existing password.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-large btn-block">{{ icon("qr") }} Create QR tag</button>
+    </div>
+</form>
+{% endblock %}

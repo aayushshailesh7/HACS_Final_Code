@@ -1,0 +1,22 @@
+{% from "_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tag for {{ item.item_name }} · Lost Item Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="print-page">
+    <div class="print-toolbar no-print">
+        <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">{{ icon("arrow-left") }} Back</a>
+        <button onclick="window.print()" class="btn">{{ icon("printer") }} Print</button>
+    </div>
+    <div class="tag">
+        <p class="tag-heading">IF FOUND, PLEASE SCAN</p>
+        <img src="{{ url_for('generate_qr', item_id=item_id) }}" alt="QR code">
+        <p class="tag-item">{{ item.item_name }}</p>
+        <p class="tag-url">{{ url_for('found_item', item_id=item_id, _external=True) }}</p>
+    </div>
+</body>
+</html>

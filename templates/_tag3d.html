@@ -1,0 +1,23 @@
+{% from "_icons.html" import icon %}
+{# A thick, two-sided QR tag in 3D. Needs: qr_src, tag_name #}
+<div class="tag3d" data-tag3d>
+    <div class="tag3d-face tag3d-front">
+        <span class="tag3d-hole"></span>
+        <p class="tag3d-heading">IF FOUND, PLEASE SCAN</p>
+        <img src="{{ qr_src }}" alt="QR code" draggable="false">
+        <p class="tag3d-name">{{ tag_name }}</p>
+        <span class="tag3d-shine"></span>
+    </div>
+    <div class="tag3d-face tag3d-back">
+        <span class="tag3d-hole"></span>
+        <div class="tag3d-logo">{{ icon("tag", 28) }}</div>
+        <p class="tag3d-back-title">Lost Item Tracker</p>
+        <p class="tag3d-back-text">Scanning tells the owner where you found this. Their contact details stay private.</p>
+        <p class="tag3d-back-small">Thank you for being kind.</p>
+        <span class="tag3d-shine"></span>
+    </div>
+    <div class="tag3d-edge tag3d-edge-l"></div>
+    <div class="tag3d-edge tag3d-edge-r"></div>
+    <div class="tag3d-edge tag3d-edge-t"></div>
+    <div class="tag3d-edge tag3d-edge-b"></div>
+</div>

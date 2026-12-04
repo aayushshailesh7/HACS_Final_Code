@@ -1,0 +1,22 @@
+# One-click deploy on Render (https://render.com): New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: lost-item-tracker
+    runtime: python
+    plan: starter            # needed for the persistent disk below
+    buildCommand: pip install -r requirements.txt
+    # One worker: items are stored in a JSON file, so only one process may write it.
+    startCommand: gunicorn app:app --workers 1 --threads 8 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: TRUST_PROXY
+        value: "1"
+      - key: HTTPS
+        value: "1"
+      - key: DATA_FILE
+        value: /var/data/items.json
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

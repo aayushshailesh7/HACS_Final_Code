@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Item deleted{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <div class="hero-icon">{{ icon("check", 26) }}</div>
+    <h1>Item deleted</h1>
+    <p class="subtitle"><strong>{{ item_name }}</strong> was deleted and its QR tag no longer works.</p>
+</div>
+<div class="form-actions" style="justify-content: center;">
+    <a href="{{ url_for('my_items') }}" class="btn">Back to my items</a>
+</div>
+{% endblock %}

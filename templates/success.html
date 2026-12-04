@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Item registered{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <div class="hero-icon success">{{ icon("check", 26) }}</div>
+    <h1>Success!</h1>
+    <p class="subtitle"><strong>{{ item_name }}</strong> is registered. Here's its QR tag.</p>
+</div>
+
+<div class="card qr-card success-tag">
+    <div class="tag-stage" data-tag-stage title="Drag to spin">
+        {% with qr_src = url_for('generate_qr', item_id=item_id), tag_name = item_name %}{% include "_tag3d.html" %}{% endwith %}
+        <p class="tag-stage-hint">Drag to spin</p>
+    </div>
+    <p class="qr-id">ID {{ item_id }}</p>
+    <div class="buttons">
+        <a href="{{ url_for('print_tag', item_id=item_id) }}" class="btn">{{ icon("printer") }} Print tag</a>
+        <a href="{{ url_for('generate_qr', item_id=item_id, download=1) }}" class="btn btn-secondary">{{ icon("download") }} Download</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="card-title" style="margin-bottom: 12px;">Next steps</h2>
+    <ol class="steps-list">
+        <li>Print the tag and stick it on your item.</li>
+        <li>If you lose it, mark it as <strong>Lost</strong> in My items.</li>
+        <li>When someone scans the tag, you'll see their report here.</li>
+    </ol>
+</div>
+
+<div class="form-actions">
+    <a href="{{ url_for('view_item', item_id=item_id) }}" class="btn btn-secondary">View item</a>
+    <a href="{{ url_for('register') }}" class="btn btn-ghost">{{ icon("plus") }} Register another</a>
+</div>
+{% endblock %}

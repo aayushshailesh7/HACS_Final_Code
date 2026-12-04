@@ -1,0 +1,38 @@
+{
+  "items": {
+    "a1b2c3d4": {
+      "item_name": "Backpack",
+      "owner_name": "Sam Rivera",
+      "owner_email": "sam@example.com",
+      "description": "Grey backpack with a keychain",
+      "status": "lost",
+      "registered": "2026-11-02 08:15",
+      "scan_history": [
+        {
+          "time": "2026-11-03 12:40",
+          "location": "Library 2nd floor",
+          "finder_name": "Alex",
+          "finder_contact": "",
+          "message": "Left it at the front desk",
+          "seen": false
+        }
+      ]
+    },
+    "e5f6a7b8": {
+      "item_name": "Water Bottle",
+      "owner_name": "Sam Rivera",
+      "owner_email": "sam@example.com",
+      "description": "Blue, sticker on the lid",
+      "status": "safe",
+      "registered": "2026-11-05 09:30",
+      "scan_history": []
+    }
+  },
+  "owners": {
+    "sam@example.com": {
+      "name": "Sam Rivera",
+      "password_hash": "scrypt:32768:8:1$gdCbI2HoMaaI7nT6$9081568c20e428f92beefd9a6efe53e695fa28b7f2b943dd3fe799379510c86ba7abd05a7855d04dc54a14bd49f923038c4c115b29788d1e75e21e4dfeb04a54",
+      "created": "2026-11-02 08:15"
+    }
+  }
+}

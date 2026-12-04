@@ -1,0 +1,59 @@
+{% from "_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>{% block title %}{% endblock %} · Lost Item Tracker</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b4bdb'/%3E%3Cpath d='M23 17.4 17.4 23a1.6 1.6 0 0 1-2.3 0L8 16V8h8l7 7a1.6 1.6 0 0 1 0 2.4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='fx.css') }}">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("fx");</script>
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header class="site-header">
+        <div class="inner">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-mark">{{ icon("tag", 16) }}</span>
+                <span class="brand-text">Lost Item Tracker</span>
+            </a>
+            <nav class="nav-links" aria-label="Main">
+                {% if logged_in_email %}
+                <a href="{{ url_for('my_items') }}" class="{{ 'active' if request.endpoint in ('my_items', 'view_item', 'edit_item') }}">My items</a>
+                <a href="{{ url_for('register') }}" class="{{ 'active' if request.endpoint == 'register' }}">Add item</a>
+                <form method="POST" action="{{ url_for('logout') }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="link-button">Log out</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">Stats</a>
+                <a href="{{ url_for('login') }}" class="{{ 'active' if request.endpoint == 'login' }}">Log in</a>
+                <a href="{{ url_for('register') }}" class="btn btn-small">Get started</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container {% block main_class %}{% endblock %}">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="flash flash-{{ category }}" role="alert">
+            {{ icon("check-circle" if category == "success" else "alert" if category in ("error", "warning") else "info") }}
+            <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer class="site-footer">
+        Lost Item Tracker &middot; <a href="{{ url_for('dashboard') }}">Stats</a>
+    </footer>
+    {% endblock %}
+    <script type="module" src="{{ url_for('static', filename='js/fx/main.js') }}"></script>
+</body>
+</html>

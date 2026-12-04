@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}You found an item{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <div class="hero-icon">{{ icon("heart", 26) }}</div>
+    <h1>You found an item!</h1>
+    <p class="subtitle">Thanks for helping. Tell {{ owner_first_name }} where it is.</p>
+</div>
+
+<div class="card">
+    <div class="item-summary">
+        <div class="item-icon">{{ item.item_name[:1] }}</div>
+        <div class="item-main">
+            <div class="item-title"><strong>{{ item.item_name }}</strong> {% with status = item.status %}{% include "_status_badge.html" %}{% endwith %}</div>
+            <div class="item-meta">Belongs to {{ owner_first_name }}{% if item.description %}<span class="sep">&bull;</span>{{ item.description }}{% endif %}</div>
+        </div>
+    </div>
+
+    {% if item.status == "lost" %}
+    <div class="callout callout-warning">
+        {{ icon("alert") }}<span><strong>The owner is looking for this.</strong> Your report will really help.</span>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('found_item', item_id=item_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="field">
+            <label for="location">Where did you find it?</label>
+            <input type="text" id="location" name="location" placeholder="e.g. Library 2nd floor, cafeteria table 5" maxlength="200" required autofocus>
+        </div>
+        <div class="field">
+            <label for="finder_name">Your name <span class="optional">(optional)</span></label>
+            <input type="text" id="finder_name" name="finder_name" placeholder="e.g. Jane Doe" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+            <label for="finder_contact">How can they reach you? <span class="optional">(optional)</span></label>
+            <input type="text" id="finder_contact" name="finder_contact" placeholder="Email or phone number" maxlength="120">
+        </div>
+        <div class="field">
+            <label for="message">Message <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" placeholder="e.g. I left it at the front desk" maxlength="1000"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-large btn-block">{{ icon("bell") }} Notify owner</button>
+    </form>
+</div>
+{% endblock %}

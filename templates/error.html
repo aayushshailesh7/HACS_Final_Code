@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}Something went wrong{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<div class="centered-header">
+    <div class="hero-icon danger">{{ icon("alert", 24) }}</div>
+    <h1>Something went wrong</h1>
+    <p class="subtitle">{{ message }}</p>
+</div>
+<div class="form-actions" style="justify-content: center;">
+    <a href="{{ url_for('home') }}" class="btn btn-secondary">Back to home</a>
+</div>
+{% endblock %}
