@@ -25,6 +25,7 @@ from flask import (
     session,
     url_for,
 )
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.security import check_password_hash, generate_password_hash
 
 STATUSES = ("safe", "lost", "found")
@@ -48,7 +49,15 @@ app.config.update(
     SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
     DATA_FILE=os.environ.get("DATA_FILE", "items.json"),
     MAX_CONTENT_LENGTH=64 * 1024,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("HTTPS") == "1",
 )
+
+# Hosting services put the app behind a proxy. Trusting its headers makes
+# QR codes and links use the public https:// address instead of an internal one.
+if os.environ.get("TRUST_PROXY") == "1":
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 _data_lock = threading.Lock()
 
